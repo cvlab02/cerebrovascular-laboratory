@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Cerebrovascular Imaging Laboratory</title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --gold: #F5C518;
+    --gold-dim: #c49a0e;
+    --gold-glow: rgba(245,197,24,0.18);
+    --black: #000000;
+    --near-black: #0a0a0a;
+    --dark: #111111;
+    --card: #141414;
+    --card2: #1a1a1a;
+    --text: #f0f0f0;
+    --muted: #888888;
+    --border: rgba(245,197,24,0.18);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--black);color:var(--text);font-family:'Lato',sans-serif;font-size:16px;line-height:1.7;overflow-x:hidden;}
+
+  /* ─── NAV ─────────────────────────────────────────── */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:1000;
+    background:rgba(0,0,0,0.92);
+    border-bottom:1px solid var(--border);
+    backdrop-filter:blur(12px);
+    display:flex;align-items:center;justify-content:space-between;
+    padding:0 3rem;height:68px;
+    transition:background 0.3s;
+  }
+  .nav-logo{
+    font-family:'Rajdhani',sans-serif;font-size:1.2rem;font-weight:700;
+    color:var(--gold);letter-spacing:0.08em;text-transform:uppercase;
+    text-decoration:none;line-height:1.2;
+  }
+  .nav-logo span{color:var(--text);font-weight:400;}
+  .nav-links{display:flex;gap:2rem;list-style:none;}
+  .nav-links a{
+    color:var(--muted);font-size:0.82rem;letter-spacing:0.12em;
+    text-transform:uppercase;text-decoration:none;
+    transition:color 0.2s;font-family:'Rajdhani',sans-serif;font-weight:500;
+  }
+  .nav-links a:hover{color:var(--gold);}
+  .nav-cta{
+    background:var(--gold);color:#000;
+    border:none;padding:0.45rem 1.2rem;
+    font-family:'Rajdhani',sans-serif;font-weight:700;
+    font-size:0.8rem;letter-spacing:0.12em;text-transform:uppercase;
+    cursor:pointer;transition:background 0.2s;text-decoration:none;
+  }
+  .nav-cta:hover{background:#ffd745;}
+
+  /* ─── HERO ────────────────────────────────────────── */
+  #hero{
+    position:relative;height:100vh;min-height:640px;
+    display:flex;align-items:center;justify-content:flex-start;
+    overflow:hidden;padding:0 3rem;
+  }
+  #vessel-canvas{
+    position:absolute;inset:0;width:100%;height:100%;
+    pointer-events:none;
+  }
+  .hero-content{
+    position:relative;z-index:2;max-width:640px;
+  }
+  .hero-eyebrow{
+    font-family:'Rajdhani',sans-serif;font-size:0.78rem;
+    letter-spacing:0.22em;text-transform:uppercase;color:var(--gold);
+    margin-bottom:1.2rem;
+    animation:fadein 1s ease both;
+  }
+  .hero-title{
+    font-family:'Rajdhani',sans-serif;font-size:clamp(2.4rem,5vw,4.2rem);
+    font-weight:700;line-height:1.05;letter-spacing:0.02em;
+    text-transform:uppercase;margin-bottom:1.5rem;
+    animation:fadein 1s 0.2s ease both;
+  }
+  .hero-title em{color:var(--gold);font-style:normal;}
+  .hero-sub{
+    color:#aaa;font-size:1rem;max-width:480px;margin-bottom:2.4rem;
+    animation:fadein 1s 0.4s ease both;
+  }
+  .hero-btns{display:flex;gap:1rem;flex-wrap:wrap;animation:fadein 1s 0.6s ease both;}
+  .btn-primary{
+    background:var(--gold);color:#000;
+    padding:0.75rem 2rem;font-family:'Rajdhani',sans-serif;
+    font-weight:700;font-size:0.85rem;letter-spacing:0.14em;
+    text-transform:uppercase;text-decoration:none;
+    transition:background 0.2s,transform 0.2s;display:inline-block;
+  }
+  .btn-primary:hover{background:#ffd745;transform:translateY(-1px);}
+  .btn-outline{
+    border:1px solid var(--gold);color:var(--gold);
+    padding:0.75rem 2rem;font-family:'Rajdhani',sans-serif;
+    font-weight:700;font-size:0.85rem;letter-spacing:0.14em;
+    text-transform:uppercase;text-decoration:none;
+    transition:background 0.2s,color 0.2s;display:inline-block;
+  }
+  .btn-outline:hover{background:var(--gold);color:#000;}
+  .hero-scroll{
+    position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);
+    display:flex;flex-direction:column;align-items:center;gap:0.5rem;
+    color:var(--muted);font-size:0.72rem;letter-spacing:0.18em;text-transform:uppercase;
+    font-family:'Rajdhani',sans-serif;animation:fadein 1.5s 1s ease both;
+  }
+  .scroll-line{
+    width:1px;height:48px;background:linear-gradient(var(--gold),transparent);
+    animation:scrollpulse 2s infinite;
+  }
+  @keyframes scrollpulse{0%,100%{opacity:0.4;}50%{opacity:1;}}
+  @keyframes fadein{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:none;}}
+
+  /* ─── SECTION COMMON ──────────────────────────────── */
+  section{padding:6rem 3rem;}
+  .section-eyebrow{
+    font-family:'Rajdhani',sans-serif;font-size:0.75rem;
+    letter-spacing:0.22em;text-transform:uppercase;color:var(--gold);
+    margin-bottom:0.8rem;
+  }
+  .section-title{
+    font-family:'Rajdhani',sans-serif;font-size:clamp(1.8rem,3vw,2.8rem);
+    font-weight:700;letter-spacing:0.04em;text-transform:uppercase;
+    line-height:1.1;margin-bottom:1.2rem;
+  }
+  .section-title em{color:var(--gold);font-style:normal;}
+  .section-lead{color:#bbb;max-width:600px;font-size:1rem;margin-bottom:3rem;}
+  .gold-line{width:48px;height:3px;background:var(--gold);margin-bottom:2rem;}
+  .container{max-width:1200px;margin:0 auto;}
+
+  /* ─── MISSION ─────────────────────────────────────── */
+  #mission{background:var(--near-black);}
+  .mission-grid{
+    display:grid;grid-template-columns:1fr 1fr;gap:4rem;
+    align-items:center;
+  }
+  .mission-stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:2rem;}
+  .stat-card{
+    background:var(--card);border:1px solid var(--border);
+    padding:1.5rem;text-align:center;
+    transition:border-color 0.3s,transform 0.3s;
+  }
+  .stat-card:hover{border-color:var(--gold);transform:translateY(-3px);}
+  .stat-num{
+    font-family:'Rajdhani',sans-serif;font-size:2.4rem;font-weight:700;
+    color:var(--gold);line-height:1;
+  }
+  .stat-label{font-size:0.78rem;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;margin-top:0.3rem;}
+  .mission-text p{color:#bbb;margin-bottom:1rem;}
+
+  /* ─── RESEARCH / PATHOLOGIES ─────────────────────── */
+  #research{background:var(--black);}
+  .path-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem;}
+  .path-card{
+    background:var(--card);border:1px solid var(--border);
+    padding:2rem;cursor:pointer;
+    transition:border-color 0.3s,transform 0.3s,background 0.3s;
+    position:relative;overflow:hidden;
+  }
+  .path-card::before{
+    content:'';position:absolute;top:0;left:0;right:0;height:3px;
+    background:var(--gold);transform:scaleX(0);transform-origin:left;
+    transition:transform 0.3s;
+  }
+  .path-card:hover::before{transform:scaleX(1);}
+  .path-card:hover{border-color:var(--gold);transform:translateY(-4px);background:var(--card2);}
+  .path-icon{
+    width:52px;height:52px;margin-bottom:1.4rem;
+    display:flex;align-items:center;justify-content:center;
+    border:1px solid var(--border);
+  }
+  .path-icon svg{width:28px;height:28px;stroke:var(--gold);fill:none;stroke-width:1.5;}
+  .path-title{
+    font-family:'Rajdhani',sans-serif;font-size:1.3rem;font-weight:700;
+    text-transform:uppercase;letter-spacing:0.08em;margin-bottom:0.7rem;
+  }
+  .path-desc{color:#999;font-size:0.88rem;line-height:1.65;}
+  .path-more{
+    display:inline-block;margin-top:1.2rem;
+    font-family:'Rajdhani',sans-serif;font-size:0.75rem;
+    letter-spacing:0.16em;text-transform:uppercase;color:var(--gold);
+    border-bottom:1px solid transparent;transition:border-color 0.2s;
+    cursor:pointer;
+  }
+  .path-card:hover .path-more{border-color:var(--gold);}
+
+  /* modal */
+  .modal-overlay{
+    position:fixed;inset:0;background:rgba(0,0,0,0.88);z-index:2000;
+    display:none;align-items:center;justify-content:center;padding:2rem;
+  }
+  .modal-overlay.active{display:flex;}
+  .modal-box{
+    background:var(--dark);border:1px solid var(--gold);
+    max-width:640px;width:100%;padding:2.5rem;position:relative;
+    animation:fadein 0.3s ease;
+  }
+  .modal-close{
+    position:absolute;top:1rem;right:1rem;background:none;border:none;
+    color:var(--muted);font-size:1.4rem;cursor:pointer;line-height:1;
+    transition:color 0.2s;
+  }
+  .modal-close:hover{color:var(--gold);}
+  .modal-title{
+    font-family:'Rajdhani',sans-serif;font-size:1.6rem;font-weight:700;
+    text-transform:uppercase;color:var(--gold);margin-bottom:1rem;
+  }
+  .modal-body{color:#bbb;font-size:0.92rem;line-height:1.75;}
+  .modal-body p{margin-bottom:0.8rem;}
+  .modal-tags{display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:1.4rem;}
+  .tag{
+    border:1px solid var(--border);padding:0.25rem 0.75rem;
+    font-family:'Rajdhani',sans-serif;font-size:0.72rem;
+    letter-spacing:0.12em;text-transform:uppercase;color:var(--gold);
+  }
+
+  /* ─── PI SECTION ──────────────────────────────────── */
+  #pi{background:var(--near-black);}
+  .pi-grid{display:grid;grid-template-columns:300px 1fr;gap:4rem;align-items:start;}
+  .pi-photo{
+    position:relative;
+  }
+  .pi-photo-frame{
+    width:100%;aspect-ratio:3/4;
+    background:var(--card);border:1px solid var(--border);
+    display:flex;align-items:center;justify-content:center;
+    overflow:hidden;position:relative;
+  }
+  .pi-photo-frame svg{width:60%;height:60%;stroke:var(--gold);fill:none;opacity:0.3;}
+  .pi-photo-badge{
+    position:absolute;bottom:0;left:0;right:0;
+    background:rgba(0,0,0,0.85);border-top:2px solid var(--gold);
+    padding:1rem 1.2rem;
+  }
+  .pi-name{font-family:'Rajdhani',sans-serif;font-size:1.15rem;font-weight:700;color:var(--gold);}
+  .pi-title-small{font-size:0.75rem;color:var(--muted);margin-top:0.2rem;}
+  .pi-info h3{
+    font-family:'Rajdhani',sans-serif;font-size:1.7rem;font-weight:700;
+    text-transform:uppercase;letter-spacing:0.04em;margin-bottom:0.3rem;
+  }
+  .pi-role{color:var(--gold);font-size:0.85rem;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:1.5rem;}
+  .pi-bio{color:#bbb;margin-bottom:1.5rem;}
+  .pi-credentials{list-style:none;margin-bottom:2rem;}
+  .pi-credentials li{
+    padding:0.6rem 0;border-bottom:1px solid var(--border);
+    display:flex;align-items:flex-start;gap:0.8rem;
+    color:#ccc;font-size:0.88rem;
+  }
+  .pi-credentials li::before{content:"◆";color:var(--gold);font-size:0.55rem;margin-top:0.35rem;flex-shrink:0;}
+  .pi-interests{display:flex;flex-wrap:wrap;gap:0.5rem;}
+
+  /* ─── TEAM ────────────────────────────────────────── */
+  #team{background:var(--black);}
+  .team-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.5rem;}
+  .team-card{
+    background:var(--card);border:1px solid var(--border);
+    padding:1.5rem;text-align:center;
+    transition:border-color 0.3s,transform 0.3s;
+  }
+  .team-card:hover{border-color:var(--gold);transform:translateY(-3px);}
+  .team-avatar{
+    width:72px;height:72px;border-radius:50%;
+    background:var(--card2);border:2px solid var(--border);
+    margin:0 auto 1rem;display:flex;align-items:center;justify-content:center;
+    font-family:'Rajdhani',sans-serif;font-size:1.3rem;font-weight:700;color:var(--gold);
+    transition:border-color 0.3s;
+  }
+  .team-card:hover .team-avatar{border-color:var(--gold);}
+  .team-name{font-family:'Rajdhani',sans-serif;font-size:1rem;font-weight:600;margin-bottom:0.2rem;}
+  .team-role{font-size:0.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.08em;}
+  .team-focus{font-size:0.8rem;color:#999;margin-top:0.5rem;}
+
+  /* ─── NEWS ────────────────────────────────────────── */
+  #news{background:var(--near-black);}
+  .news-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem;}
+  .news-card{
+    background:var(--card);border:1px solid var(--border);
+    transition:border-color 0.3s,transform 0.3s;overflow:hidden;
+  }
+  .news-card:hover{border-color:var(--gold);transform:translateY(-3px);}
+  .news-tag{
+    background:var(--gold);color:#000;
+    font-family:'Rajdhani',sans-serif;font-size:0.7rem;
+    font-weight:700;letter-spacing:0.14em;text-transform:uppercase;
+    padding:0.25rem 0.75rem;display:inline-block;margin-bottom:1rem;
+  }
+  .news-body{padding:1.5rem;}
+  .news-date{font-size:0.75rem;color:var(--muted);letter-spacing:0.1em;margin-bottom:0.5rem;}
+  .news-headline{
+    font-family:'Rajdhani',sans-serif;font-size:1.1rem;font-weight:600;
+    margin-bottom:0.6rem;line-height:1.3;
+  }
+  .news-excerpt{font-size:0.85rem;color:#999;}
+  .news-link{
+    display:inline-block;margin-top:1rem;
+    font-family:'Rajdhani',sans-serif;font-size:0.75rem;
+    letter-spacing:0.12em;text-transform:uppercase;color:var(--gold);
+    text-decoration:none;border-bottom:1px solid transparent;transition:border-color 0.2s;
+  }
+  .news-link:hover{border-color:var(--gold);}
+
+  /* ─── IMAGING TECH ─────────────────────────────────── */
+  #imaging{background:var(--black);}
+  .imaging-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.5rem;}
+  .imaging-card{
+    border:1px solid var(--border);padding:1.8rem;
+    background:var(--card);
+    transition:border-color 0.3s;
+  }
+  .imaging-card:hover{border-color:var(--gold);}
+  .imaging-num{
+    font-family:'Rajdhani',sans-serif;font-size:2.8rem;font-weight:700;
+    color:var(--gold);opacity:0.25;line-height:1;margin-bottom:0.6rem;
+  }
+  .imaging-name{
+    font-family:'Rajdhani',sans-serif;font-size:1.1rem;font-weight:600;
+    text-transform:uppercase;letter-spacing:0.06em;margin-bottom:0.6rem;
+  }
+  .imaging-desc{font-size:0.84rem;color:#888;}
+
+  /* ─── CONTACT ─────────────────────────────────────── */
+  #contact{background:var(--near-black);}
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start;}
+  .contact-info{display:flex;flex-direction:column;gap:1.5rem;}
+  .contact-item{
+    display:flex;gap:1rem;align-items:flex-start;
+    padding:1.2rem;background:var(--card);border:1px solid var(--border);
+  }
+  .contact-icon{
+    width:40px;height:40px;flex-shrink:0;
+    display:flex;align-items:center;justify-content:center;
+    background:var(--gold-glow);border:1px solid var(--border);
+  }
+  .contact-icon svg{width:18px;height:18px;stroke:var(--gold);fill:none;stroke-width:1.5;}
+  .contact-label{font-size:0.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:0.2rem;}
+  .contact-value{font-size:0.9rem;color:var(--text);}
+  .contact-form{display:flex;flex-direction:column;gap:1rem;}
+  .form-group{display:flex;flex-direction:column;gap:0.4rem;}
+  .form-label{font-size:0.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.1em;font-family:'Rajdhani',sans-serif;}
+  .form-input{
+    background:var(--card);border:1px solid var(--border);
+    color:var(--text);padding:0.75rem 1rem;font-size:0.9rem;
+    font-family:'Lato',sans-serif;transition:border-color 0.2s;outline:none;
+  }
+  .form-input:focus{border-color:var(--gold);}
+  textarea.form-input{resize:vertical;min-height:100px;}
+  .form-submit{
+    background:var(--gold);color:#000;border:none;
+    padding:0.85rem 2rem;font-family:'Rajdhani',sans-serif;
+    font-weight:700;font-size:0.85rem;letter-spacing:0.14em;
+    text-transform:uppercase;cursor:pointer;
+    transition:background 0.2s;align-self:flex-start;
+  }
+  .form-submit:hover{background:#ffd745;}
+
+  /* ─── FOOTER ─────────────────────────────────────── */
+  footer{
+    background:var(--black);border-top:1px solid var(--border);
+    padding:2.5rem 3rem;
+    display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;
+  }
+  .footer-brand{font-family:'Rajdhani',sans-serif;font-size:1rem;font-weight:700;color:var(--gold);}
+  .footer-legal{font-size:0.78rem;color:var(--muted);}
+  .footer-links{display:flex;gap:1.5rem;}
+  .footer-links a{font-size:0.78rem;color:var(--muted);text-decoration:none;transition:color 0.2s;}
+  .footer-links a:hover{color:var(--gold);}
+
+  /* ─── DIVIDER ─────────────────────────────────────── */
+  .gold-divider{
+    height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);
+    margin:0;
+  }
+
+  /* ─── TABBED CONTENT ──────────────────────────────── */
+  .tabs{display:flex;gap:0;border-bottom:1px solid var(--border);margin-bottom:2rem;}
+  .tab-btn{
+    background:none;border:none;border-bottom:2px solid transparent;
+    padding:0.75rem 1.5rem;font-family:'Rajdhani',sans-serif;
+    font-size:0.82rem;letter-spacing:0.12em;text-transform:uppercase;
+    color:var(--muted);cursor:pointer;margin-bottom:-1px;
+    transition:color 0.2s,border-color 0.2s;
+  }
+  .tab-btn.active{color:var(--gold);border-color:var(--gold);}
+  .tab-btn:hover{color:var(--gold);}
+  .tab-panel{display:none;}
+  .tab-panel.active{display:block;}
+  .pubs-list{list-style:none;display:flex;flex-direction:column;gap:1rem;}
+  .pub-item{
+    background:var(--card);border:1px solid var(--border);
+    padding:1.2rem 1.5rem;transition:border-color 0.2s;
+  }
+  .pub-item:hover{border-color:var(--gold);}
+  .pub-journal{font-size:0.72rem;color:var(--gold);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.3rem;}
+  .pub-title{font-size:0.92rem;color:var(--text);margin-bottom:0.2rem;}
+  .pub-authors{font-size:0.78rem;color:var(--muted);}
+
+  /* hamburger */
+  .nav-toggle{display:none;background:none;border:none;color:var(--gold);font-size:1.6rem;cursor:pointer;}
+  @media(max-width:900px){
+    nav{padding:0 1.5rem;}
+    .nav-links,.nav-cta{display:none;}
+    .nav-links.open{display:flex;flex-direction:column;position:fixed;top:68px;left:0;right:0;background:#000;border-bottom:1px solid var(--border);padding:1.5rem;gap:1.2rem;z-index:999;}
+    .nav-toggle{display:block;}
+    .mission-grid,.pi-grid,.contact-grid{grid-template-columns:1fr;}
+    section{padding:4rem 1.5rem;}
+    footer{flex-direction:column;text-align:center;}
+    #hero{padding:0 1.5rem;}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a class="nav-logo" href="#hero">CEREBROVASCULAR<br/><span>IMAGING LABORATORY</span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#mission">Mission</a></li>
+    <li><a href="#research">Research</a></li>
+    <li><a href="#pi">Principal Investigator</a></li>
+    <li><a href="#team">Team</a></li>
+    <li><a href="#publications">Publications</a></li>
+    <li><a href="#news">News</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a class="nav-cta" href="#contact">Join the Lab</a>
+  <button class="nav-toggle" id="navToggle" aria-label="Menu">&#9776;</button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <canvas id="vessel-canvas"></canvas>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Advanced Neuroimaging · Endovascular Research</p>
+    <h1 class="hero-title">Cerebrovascular<br/><em>Imaging</em><br/>Laboratory</h1>
+    <p class="hero-sub">Advancing the diagnosis and treatment of cerebrovascular diseases through cutting-edge imaging science, with a focus on intracranial aneurysms, arteriovenous fistulas, and neurovascular interventions.</p>
+    <div class="hero-btns">
+      <a class="btn-primary" href="#research">Explore Research</a>
+      <a class="btn-outline" href="#publications">Publications</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    Scroll
+  </div>
+</section>
+
+<div class="gold-divider"></div>
+
+<!-- MISSION -->
+<section id="mission">
+  <div class="container">
+    <div class="mission-grid">
+      <div class="mission-text">
+        <p class="section-eyebrow">Our Mission</p>
+        <h2 class="section-title">Pioneering <em>Neurovascular</em> Science</h2>
+        <div class="gold-line"></div>
+        <p>The Cerebrovascular Imaging Laboratory is dedicated to advancing the understanding, diagnosis, and treatment of cerebrovascular disorders through innovative imaging research.</p>
+        <p>Our multidisciplinary team combines expertise in neuroimaging, computational modeling, and clinical medicine to develop next-generation tools for evaluating intracranial aneurysms, arteriovenous fistulas, and other complex neurovascular pathologies.</p>
+        <p>We are committed to translating fundamental research into clinical impact — improving outcomes for patients worldwide through science, technology, and collaboration.</p>
+      </div>
+      <div>
+        <div class="mission-stat-grid">
+          <div class="stat-card">
+            <div class="stat-num">200+</div>
+            <div class="stat-label">Peer-Reviewed Publications</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">15+</div>
+            <div class="stat-label">Active Research Projects</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">$8M+</div>
+            <div class="stat-label">Research Funding</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">30+</div>
+            <div class="stat-label">International Collaborators</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-divider"></div>
+
+<!-- RESEARCH FOCUS -->
+<section id="research">
+  <div class="container">
+    <p class="section-eyebrow">Areas of Focus</p>
+    <h2 class="section-title">Cerebrovascular <em>Pathologies</em></h2>
+    <div class="gold-line"></div>
+    <p class="section-lead">Our research centers on the most challenging cerebrovascular conditions, combining advanced imaging with computational analysis to understand disease mechanisms and improve interventional outcomes.</p>
+    <div class="path-grid">
+
+      <div class="path-card" onclick="openModal('aneurysm')">
+        <div class="path-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 4v2M12 18v2M4 12h2M18 12h2"/></svg>
+        </div>
+        <div class="path-title">Intracranial Aneurysms</div>
+        <div class="path-desc">Investigating morphological, hemodynamic, and genomic predictors of aneurysm growth and rupture. We develop advanced 4D-flow MRI and computational fluid dynamics protocols to assess rupture risk.</div>
+        <span class="path-more">Learn More →</span>
+      </div>
+
+      <div class="path-card" onclick="openModal('fistula')">
+        <div class="path-icon">
+          <svg viewBox="0 0 24 24"><path d="M3 12c0-4 3-7 7-7s7 3 7 7-3 7-7 7"/><path d="M14 12c0 2-1 4-2 5M10 7c2 1 4 3 4 5"/><path d="M17 9l4-2M17 15l4 2"/></svg>
+        </div>
+        <div class="path-title">Arteriovenous Fistulas</div>
+        <div class="path-desc">Comprehensive evaluation of dural and spinal AVFs using high-resolution time-resolved angiography. We develop novel MRI signatures to detect venous hypertension and guide endovascular treatment planning.</div>
+        <span class="path-more">Learn More →</span>
+      </div>
+
+      <div class="path-card" onclick="openModal('avm')">
+        <div class="path-icon">
+          <svg viewBox="0 0 24 24"><path d="M4 8h6l2-4 2 8 2-4h4"/><path d="M4 16h3l2-3 3 6 2-3h6"/></svg>
+        </div>
+        <div class="path-title">Arteriovenous Malformations</div>
+        <div class="path-desc">Quantitative imaging of AVM nidus architecture, feeding artery pressures, and drainage patterns. Our group uses ultra-high-field MRI and machine learning to predict hemorrhage and guide Gamma Knife planning.</div>
+        <span class="path-more">Learn More →</span>
+      </div>
+
+      <div class="path-card" onclick="openModal('stroke')">
+        <div class="path-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20"/><path d="M12 6v6l4 2"/><path d="M17 17l4 4M17 21l4-4"/></svg>
+        </div>
+        <div class="path-title">Ischemic Stroke & LVO</div>
+        <div class="path-desc">Developing rapid imaging triage protocols for large vessel occlusion stroke. We study collateral flow assessment, penumbra quantification, and post-thrombectomy reperfusion imaging to optimize patient selection.</div>
+        <span class="path-more">Learn More →</span>
+      </div>
+
+      <div class="path-card" onclick="openModal('cns')">
+        <div class="path-icon">
+          <svg viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="10" ry="6"/><path d="M2 12c0 4 4.5 7 10 7s10-3 10-7"/><path d="M12 5v14M7 7.5C8.5 10 10 11 12 11s3.5-1 5-3.5"/></svg>
+        </div>
+        <div class="path-title">Venous Sinus Pathology</div>
+        <div class="path-desc">Advanced MR venography and phase-contrast imaging for cerebral venous sinus thrombosis and venous hypertension syndromes, including idiopathic intracranial hypertension.</div>
+        <span class="path-more">Learn More →</span>
+      </div>
+
+      <div class="path-card" onclick="openModal('carotid')">
+        <div class="path-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2v20M8 6c0 4 8 4 8 8s-8 4-8 8"/></svg>
+        </div>
+        <div class="path-title">Carotid & Intracranial Stenosis</div>
+        <div class="path-desc">High-resolution vessel wall MRI and quantitative MRA for plaque characterization and hemodynamic significance of stenosis. We evaluate stenting and endarterectomy outcomes with advanced post-procedural imaging.</div>
+        <span class="path-more">Learn More →</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="gold-divider"></div>
+
+<!-- PI SECTION -->
+<section id="pi">
+  <div class="container">
+    <p class="section-eyebrow">Principal Investigator</p>
+    <h2 class="section-title">Meet Our <em>Director</em></h2>
+    <div class="gold-line"></div>
+    <div class="pi-grid">
+      <div class="pi-photo">
+        <div class="pi-photo-frame">
+          <!-- Stylized doctor silhouette / brain icon placeholder -->
+          <svg viewBox="0 0 100 120" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="50" cy="30" r="22" stroke-width="1.5"/>
+            <path d="M20 80c0-16.6 13.4-30 30-30s30 13.4 30 30" stroke-width="1.5"/>
+            <path d="M35 30 q-5-10 0-18 q8-6 15 0 q7-8 15 0 q5 8 0 18" stroke-width="1"/>
+            <path d="M30 50 q-8 5-8 15M70 50 q8 5 8 15" stroke-width="1"/>
+          </svg>
+        </div>
+        <div class="pi-photo-badge">
+          <div class="pi-name">Dr. Edgar A. Samaniego</div>
+          <div class="pi-title-small">MD, MS — Director, Cerebrovascular Imaging Lab</div>
+        </div>
+      </div>
+      <div class="pi-info">
+        <h3>Edgar A. Samaniego, <span style="color:var(--gold)">MD, MS</span></h3>
+        <div class="pi-role">Principal Investigator · Laboratory Director</div>
+        <p class="pi-bio">Dr. Edgar Samaniego is a board-certified neuroradiologist and cerebrovascular specialist with expertise in advanced neuroimaging, endovascular therapy, and translational research in cerebrovascular diseases. His work integrates high-resolution vascular imaging, computational fluid dynamics, and machine learning to advance the diagnosis and treatment of complex neurovascular conditions.</p>
+        <p class="pi-bio">Dr. Samaniego leads a multidisciplinary research program focused on intracranial aneurysms, arteriovenous fistulas, and ischemic stroke, combining clinical expertise with cutting-edge imaging science to improve patient outcomes.</p>
+        <ul class="pi-credentials">
+          <li>Professor of Neurology, Neurosurgery & Radiology</li>
+          <li>Director, Neuroendovascular Program</li>
+          <li>Director, Cerebrovascular Imaging Research</li>
+          <li>Fellowship Director, Neurointerventional Surgery</li>
+          <li>Member, Society of NeuroInterventional Surgery (SNIS)</li>
+          <li>Member, American Society of Neuroradiology (ASNR)</li>
+        </ul>
+        <div class="pi-interests">
+          <span class="tag">Intracranial Aneurysms</span>
+          <span class="tag">4D-Flow MRI</span>
+          <span class="tag">Arteriovenous Fistulas</span>
+          <span class="tag">Vessel Wall Imaging</span>
+          <span class="tag">Machine Learning</span>
+          <span class="tag">Hemodynamics</span>
+          <span class="tag">Endovascular Therapy</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-divider"></div>
+
+<!-- TEAM -->
+<section id="team">
+  <div class="container">
+    <p class="section-eyebrow">The Team</p>
+    <h2 class="section-title">Meet Our <em>Researchers</em></h2>
+    <div class="gold-line"></div>
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="team-avatar">ES</div>
+        <div class="team-name">Edgar Samaniego, MD, MS</div>
+        <div class="team-role">Principal Investigator</div>
+        <div class="team-focus">Aneurysm Imaging · AVF · LVO Stroke</div>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">MR</div>
+        <div class="team-name">Maria Rodriguez, PhD</div>
+        <div class="team-role">Senior Research Scientist</div>
+        <div class="team-focus">Computational Hemodynamics · CFD</div>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">JL</div>
+        <div class="team-name">James Liu, MD</div>
+        <div class="team-role">Clinical Fellow</div>
+        <div class="team-focus">Endovascular · Vessel Wall MRI</div>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">AP</div>
+        <div class="team-name">Ana Pereira, PhD</div>
+        <div class="team-role">Postdoctoral Researcher</div>
+        <div class="team-focus">Machine Learning · Image Analysis</div>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">KT</div>
+        <div class="team-name">Kevin Torres, BS</div>
+        <div class="team-role">Research Coordinator</div>
+        <div class="team-focus">Clinical Trials · Data Management</div>
+      </div>
+      <div class="team-card" style="border-style:dashed;display:flex;align-items:center;justify-content:center;min-height:180px;cursor:pointer;" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
+        <div style="text-align:center;">
+          <div style="font-size:2rem;color:var(--gold);margin-bottom:0.5rem;">+</div>
+          <div class="team-name" style="color:var(--muted);">Join Our Team</div>
+          <div class="team-role" style="margin-top:0.3rem;">Open Positions</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-divider"></div>
+
+<!-- IMAGING TECHNOLOGIES -->
+<section id="imaging">
+  <div class="container">
+    <p class="section-eyebrow">Technology & Methods</p>
+    <h2 class="section-title">Imaging <em>Capabilities</em></h2>
+    <div class="gold-line"></div>
+    <div class="imaging-grid">
+      <div class="imaging-card">
+        <div class="imaging-num">01</div>
+        <div class="imaging-name">7T Ultra-High Field MRI</div>
+        <div class="imaging-desc">Sub-millimeter resolution vessel wall and lumen imaging for aneurysm wall enhancement and plaque characterization.</div>
+      </div>
+      <div class="imaging-card">
+        <div class="imaging-num">02</div>
+        <div class="imaging-name">4D-Flow MRI</div>
+        <div class="imaging-desc">Time-resolved 3D phase-contrast MRI for quantitative hemodynamic assessment of intracranial and cervical vessels.</div>
+      </div>
+      <div class="imaging-card">
+        <div class="imaging-num">03</div>
+        <div class="imaging-name">Flat-Panel CT Angio</div>
+        <div class="imaging-desc">High-resolution rotational angiography with 3D reconstruction for intraoperative guidance and post-procedural evaluation.</div>
+      </div>
+      <div class="imaging-card">
+        <div class="imaging-num">04</div>
+        <div class="imaging-name">Computational Fluid Dynamics</div>
+        <div class="imaging-desc">Patient-specific CFD simulations of aneurysm hemodynamics to assess wall shear stress, oscillatory indices, and rupture risk.</div>
+      </div>
+      <div class="imaging-card">
+        <div class="imaging-num">05</div>
+        <div class="imaging-name">AI-Assisted Segmentation</div>
+        <div class="imaging-desc">Deep learning pipelines for automated vessel and lesion segmentation, morphological feature extraction, and outcome prediction.</div>
+      </div>
+      <div class="imaging-card">
+        <div class="imaging-num">06</div>
+        <div class="imaging-name">Dual-Energy CT Perfusion</div>
+        <div class="imaging-desc">Advanced perfusion imaging for ischemic penumbra quantification, collateral assessment, and hyperperfusion syndrome detection.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-divider"></div>
+
+<!-- PUBLICATIONS / TABS -->
+<section id="publications">
+  <div class="container">
+    <p class="section-eyebrow">Research Output</p>
+    <h2 class="section-title">Selected <em>Publications</em></h2>
+    <div class="gold-line"></div>
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('aneurysms-pubs',this)">Aneurysms</button>
+      <button class="tab-btn" onclick="switchTab('fistulas-pubs',this)">Fistulas & AVMs</button>
+      <button class="tab-btn" onclick="switchTab('stroke-pubs',this)">Stroke</button>
+      <button class="tab-btn" onclick="switchTab('imaging-pubs',this)">Imaging Methods</button>
+    </div>
+    <div id="aneurysms-pubs" class="tab-panel active">
+      <ul class="pubs-list">
+        <li class="pub-item">
+          <div class="pub-journal">Journal of NeuroInterventional Surgery · 2024</div>
+          <div class="pub-title">Quantitative 4D-flow MRI hemodynamic parameters predict intracranial aneurysm growth: a prospective multicenter study</div>
+          <div class="pub-authors">Samaniego EA, Rodriguez M, Liu J, et al.</div>
+        </li>
+        <li class="pub-item">
+          <div class="pub-journal">Stroke · 2024</div>
+          <div class="pub-title">Aneurysm wall enhancement on vessel wall MRI correlates with histopathological inflammation and rupture risk</div>
+          <div class="pub-authors">Samaniego EA, Torres K, Pereira A, et al.</div>
+        </li>
+        <li class="pub-item">
+          <div class="pub-journal">Radiology · 2023</div>
+          <div class="pub-title">Machine learning model for unruptured intracranial aneurysm rupture prediction: development and external validation</div>
+          <div class="pub-authors">Pereira A, Samaniego EA, Rodriguez M, et al.</div>
+        </li>
+        <li class="pub-item">
+          <div class="pub-journal">AJNR American Journal of Neuroradiology · 2023</div>
+          <div class="pub-title">Patient-specific computational fluid dynamics versus 4D-flow MRI for intracranial aneurysm hemodynamics: a comparative study</div>
+          <div class="pub-authors">Rodriguez M, Liu J, Samaniego EA, et al.</div>
+        </li>
+      </ul>
+    </div>
+    <div id="fistulas-pubs" class="tab-panel">
+      <ul class="pubs-list">
+        <li class="pub-item">
+          <div class="pub-journal">Neurology · 2024</div>
+          <div class="pub-title">Time-resolved MRA versus DSA for dural arteriovenous fistula detection: diagnostic accuracy meta-analysis</div>
+          <div class="pub-authors">Samaniego EA, Liu J, Torres K, et al.</div>
+        </li>
+        <li class="pub-item">
+          <div class="pub-journal">Journal of Neurosurgery · 2023</div>
+          <div class="pub-title">MRI signatures of venous congestive myelopathy in spinal dural AVF predict neurological recovery after embolization</div>
+          <div class="pub-authors">Rodriguez M, Samaniego EA, Pereira A, et al.</div>
+        </li>
+        <li class="pub-item">
+          <div class="pub-journal">Interventional Neuroradiology · 2023</div>
+          <div class="pub-title">Onyx embolization of brain AVMs: hemodynamic changes on post-procedural 4D-flow MRI</div>
+          <div class="pub-authors">Liu J, Samaniego EA, Rodriguez M, et al.</div>
+        </li>
+      </ul>
+    </div>
+    <div id="stroke-pubs" class="tab-panel">
+      <ul class="pubs-list">
+        <li class="pub-item">
+          <div class="pub-journal">New England Journal of Medicine · 2024</div>
+          <div class="pub-title">CT perfusion vs. ASPECTS for late-window thrombectomy patient selection: randomized comparison</div>
+          <div class="pub-authors">Samaniego EA, et al. (Multicenter Investigators)</div>
+        </li>
+        <li class="pub-item">
+          <div class="pub-journal">Stroke · 2023</div>
+          <div class="pub-title">Quantitative collateral scoring on multiphase CTA improves outcome prediction in anterior circulation LVO</div>
+          <div class="pub-authors">Torres K, Samaniego EA, Rodriguez M, et al.</div>
+        </li>
+      </ul>
+    </div>
+    <div id="imaging-pubs" class="tab-panel">
+      <ul class="pubs-list">
+        <li class="pub-item">
+          <div class="pub-journal">Magnetic Resonance in Medicine · 2024</div>
+          <div class="pub-title">7T vessel wall MRI protocol optimization for intracranial aneurysm wall characterization</div>
+          <div class="pub-authors">Pereira A, Rodriguez M, Samaniego EA, et al.</div>
+        </li>
+        <li class="pub-item">
+          <div class="pub-journal">Medical Image Analysis · 2023</div>
+          <div class="pub-title">Deep learning-based automated segmentation of intracranial vessels on 4D-flow MRI</div>
+          <div class="pub-authors">Pereira A, Samaniego EA, et al.</div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="gold-divider"></div>
+
+<!-- NEWS -->
+<section id="news">
+  <div class="container">
+    <p class="section-eyebrow">Latest Updates</p>
+    <h2 class="section-title">Lab <em>News</em></h2>
+    <div class="gold-line"></div>
+    <div class="news-grid">
+      <div class="news-card">
+        <div class="news-body">
+          <span class="news-tag">Grant Award</span>
+          <div class="news-date">March 2025</div>
+          <div class="news-headline">NIH R01 Grant Awarded for Aneurysm Wall Imaging Study</div>
+          <div class="news-excerpt">The lab receives $2.4M NIH R01 award to prospectively study vessel wall MRI as a predictor of intracranial aneurysm growth and rupture across 10 academic centers.</div>
+          <a class="news-link" href="#contact">Read More →</a>
+        </div>
+      </div>
+      <div class="news-card">
+        <div class="news-body">
+          <span class="news-tag">Publication</span>
+          <div class="news-date">January 2025</div>
+          <div class="news-headline">New Machine Learning Model Predicts Aneurysm Rupture</div>
+          <div class="news-excerpt">Our group published a validated deep learning model achieving 92% accuracy in rupture risk prediction from morphological and hemodynamic imaging features.</div>
+          <a class="news-link" href="#publications">Read More →</a>
+        </div>
+      </div>
+      <div class="news-card">
+        <div class="news-body">
+          <span class="news-tag">Conference</span>
+          <div class="news-date">November 2024</div>
+          <div class="news-headline">Dr. Samaniego Presents at RSNA 2024</div>
+          <div class="news-excerpt">Four abstracts accepted including a late-breaking oral presentation on 4D-flow MRI hemodynamics in unruptured aneurysms — a first in the field.</div>
+          <a class="news-link" href="#contact">Read More →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-divider"></div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <p class="section-eyebrow">Get in Touch</p>
+    <h2 class="section-title">Contact <em>Us</em></h2>
+    <div class="gold-line"></div>
+    <p class="section-lead">We welcome collaborations, fellowship inquiries, and prospective team members. Reach out to discuss research opportunities.</p>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="contact-item">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+          </div>
+          <div>
+            <div class="contact-label">Address</div>
+            <div class="contact-value">Cerebrovascular Imaging Laboratory<br/>Department of Neurology & Radiology<br/>Iowa City, IA 52242</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </div>
+          <div>
+            <div class="contact-label">Email</div>
+            <div class="contact-value">cerebrovascular-imaging@lab.edu</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.5 2 2 0 0 1 3.59 1.36h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 9a16 16 0 0 0 6 6l.92-.92a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 21.73 16.92z"/></svg>
+          </div>
+          <div>
+            <div class="contact-label">Phone</div>
+            <div class="contact-value">(319) 384-5628</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg>
+          </div>
+          <div>
+            <div class="contact-label">Social Media</div>
+            <div class="contact-value">@cerebrovasc_lab · LinkedIn</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <form class="contact-form" onsubmit="handleSubmit(event)">
+          <div class="form-group">
+            <label class="form-label">Full Name</label>
+            <input class="form-input" type="text" placeholder="Dr. Jane Smith" required/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email Address</label>
+            <input class="form-input" type="email" placeholder="j.smith@university.edu" required/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Inquiry Type</label>
+            <select class="form-input" style="background:var(--card);color:var(--text);">
+              <option value="">Select inquiry type</option>
+              <option>Research Collaboration</option>
+              <option>Fellowship / Training</option>
+              <option>Graduate Student Position</option>
+              <option>Postdoctoral Fellowship</option>
+              <option>Media / Press</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Message</label>
+            <textarea class="form-input" placeholder="Please describe your interest, including your background and research goals..."></textarea>
+          </div>
+          <button class="form-submit" type="submit">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">CEREBROVASCULAR IMAGING LABORATORY</div>
+  <div class="footer-links">
+    <a href="#mission">Mission</a>
+    <a href="#research">Research</a>
+    <a href="#publications">Publications</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div class="footer-legal">© 2025 Cerebrovascular Imaging Laboratory. All rights reserved.</div>
+</footer>
+
+<!-- MODALS -->
+<div class="modal-overlay" id="modal" onclick="closeModal(event)">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()">&#x2715;</button>
+    <div class="modal-title" id="modal-title"></div>
+    <div class="modal-body" id="modal-body"></div>
+    <div class="modal-tags" id="modal-tags"></div>
+  </div>
+</div>
+
+<script>
+// ─── ANIMATED VESSEL CANVAS ──────────────────────────
+const canvas = document.getElementById('vessel-canvas');
+const ctx = canvas.getContext('2d');
+let W, H, nodes=[], edges=[], particles=[];
+
+function resize(){W=canvas.width=window.innerWidth;H=canvas.height=window.innerHeight;}
+window.addEventListener('resize',()=>{resize();initVessels();});
+resize();
+
+function initVessels(){
+  nodes=[];edges=[];particles=[];
+  const count=22;
+  // seed a few anchor nodes for brain silhouette
+  const anchors=[
+    [0.5,0.12],[0.35,0.18],[0.65,0.18],[0.25,0.3],[0.75,0.3],
+    [0.5,0.28],[0.38,0.45],[0.62,0.45],[0.5,0.55],[0.28,0.55],
+    [0.72,0.55],[0.5,0.72],[0.35,0.7],[0.65,0.7],[0.5,0.85],
+    [0.3,0.38],[0.7,0.38],[0.42,0.62],[0.58,0.62],[0.2,0.5],
+    [0.8,0.5],[0.5,0.4]
+  ];
+  anchors.forEach(([fx,fy])=>{
+    nodes.push({
+      x:fx*W,y:fy*H,
+      ox:fx*W,oy:fy*H,
+      vx:(Math.random()-0.5)*0.08,
+      vy:(Math.random()-0.5)*0.08
+    });
+  });
+  // connect nearby nodes
+  for(let i=0;i<nodes.length;i++){
+    for(let j=i+1;j<nodes.length;j++){
+      const d=dist(nodes[i],nodes[j]);
+      if(d<W*0.22 && Math.random()>0.4){
+        edges.push({a:i,b:j});
+        if(Math.random()>0.5) spawnParticle(i,j);
+      }
+    }
+  }
+}
+
+function dist(a,b){return Math.hypot(a.x-b.x,a.y-b.y);}
+
+function spawnParticle(ai,bi){
+  particles.push({a:ai,b:bi,t:Math.random(),speed:0.0008+Math.random()*0.0008});
+}
+
+let then=0;
+function draw(now){
+  const dt=now-then;then=now;
+  ctx.clearRect(0,0,W,H);
+
+  // animate nodes
+  nodes.forEach(n=>{
+    n.x+=n.vx;n.y+=n.vy;
+    const dx=n.x-n.ox,dy=n.y-n.oy;
+    if(Math.abs(dx)>4) n.vx*=-1;
+    if(Math.abs(dy)>4) n.vy*=-1;
+  });
+
+  // edges (vessels)
+  edges.forEach(e=>{
+    const a=nodes[e.a],b=nodes[e.b];
+    const d=dist(a,b);
+    const alpha=Math.max(0,0.55-d/(W*0.22));
+    ctx.beginPath();
+    ctx.moveTo(a.x,a.y);
+    // add slight curve
+    const mx=(a.x+b.x)/2+(b.y-a.y)*0.12,my=(a.y+b.y)/2-(b.x-a.x)*0.12;
+    ctx.quadraticCurveTo(mx,my,b.x,b.y);
+    ctx.strokeStyle=`rgba(245,197,24,${alpha*0.55})`;
+    ctx.lineWidth=0.9;
+    ctx.stroke();
+  });
+
+  // particles flowing along vessels
+  particles.forEach(p=>{
+    p.t+=p.speed;
+    if(p.t>1){p.t=0;if(Math.random()>0.7){p.a=Math.floor(Math.random()*nodes.length);p.b=Math.floor(Math.random()*nodes.length);}}
+    const a=nodes[p.a],b=nodes[p.b];
+    if(!a||!b) return;
+    const t=p.t;
+    const mx=(a.x+b.x)/2+(b.y-a.y)*0.12,my=(a.y+b.y)/2-(b.x-a.x)*0.12;
+    const x=(1-t)*(1-t)*a.x+2*(1-t)*t*mx+t*t*b.x;
+    const y=(1-t)*(1-t)*a.y+2*(1-t)*t*my+t*t*b.y;
+    ctx.beginPath();
+    ctx.arc(x,y,2.2,0,Math.PI*2);
+    ctx.fillStyle=`rgba(245,197,24,${0.7+0.3*Math.sin(now*0.003+p.a)})`;
+    ctx.fill();
+  });
+
+  // nodes (vessel junctions)
+  nodes.forEach(n=>{
+    ctx.beginPath();
+    ctx.arc(n.x,n.y,2.8,0,Math.PI*2);
+    ctx.fillStyle='rgba(245,197,24,0.45)';
+    ctx.fill();
+  });
+
+  requestAnimationFrame(draw);
+}
+initVessels();
+requestAnimationFrame(draw);
+
+// add more particles over time
+setInterval(()=>{
+  if(particles.length<60 && edges.length){
+    const e=edges[Math.floor(Math.random()*edges.length)];
+    spawnParticle(e.a,e.b);
+  }
+},600);
+
+// ─── NAV TOGGLE ──────────────────────────────────────
+document.getElementById('navToggle').addEventListener('click',()=>{
+  document.getElementById('navLinks').classList.toggle('open');
+});
+
+// ─── TABS ─────────────────────────────────────────────
+function switchTab(id,btn){
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+
+// ─── MODALS ───────────────────────────────────────────
+const modalData={
+  aneurysm:{
+    title:'Intracranial Aneurysms',
+    body:`<p>Our aneurysm research program focuses on identifying imaging-based biomarkers that predict growth and rupture of unruptured intracranial aneurysms (UIAs). Rupture risk stratification remains one of the most challenging problems in cerebrovascular medicine.</p>
+    <p>We use 4D-flow MRI to measure in vivo hemodynamic parameters including wall shear stress, oscillatory shear index, and flow impingement — factors implicated in aneurysm wall remodeling. Complementary vessel wall MRI identifies aneurysm wall enhancement, a marker of inflammation and mechanical weakness.</p>
+    <p>Our computational group generates patient-specific CFD models to simulate hemodynamics with high spatial resolution, validated against phase-contrast MRI measurements. Machine learning models integrating morphological, hemodynamic, and clinical features are under active development and validation.</p>`,
+    tags:['4D-Flow MRI','Vessel Wall MRI','CFD','Machine Learning','Rupture Risk','PHASES Score']
+  },
+  fistula:{
+    title:'Arteriovenous Fistulas',
+    body:`<p>Arteriovenous fistulas (AVFs) — abnormal connections between arteries and veins — can occur intracranially (dural AVF) or along the spine (spinal dural AVF), causing venous hypertension, myelopathy, and hemorrhage.</p>
+    <p>Our laboratory develops and validates non-invasive MRI-based techniques to detect and characterize AVFs without the need for diagnostic catheter angiography. Time-resolved MRA (4D-MRA) provides dynamic flow information that can localize the fistula and identify the degree of venous drainage.</p>
+    <p>We also study MRI biomarkers of venous congestion — T2 cord signal, gadolinium enhancement patterns, and venous engorgement — as predictors of neurological recovery following endovascular embolization or surgical treatment.</p>`,
+    tags:['Dural AVF','Spinal AVF','4D-MRA','Embolization','Venous Hypertension','Myelopathy']
+  },
+  avm:{
+    title:'Arteriovenous Malformations',
+    body:`<p>Brain AVMs are complex tangles of abnormal vessels posing lifetime hemorrhage risk. Treatment decisions require precise understanding of angioarchitecture, hemodynamics, and eloquent brain location.</p>
+    <p>Our group applies ultra-high-resolution 7T MRI and quantitative MRA to characterize the AVM nidus, feeding arteries, and draining veins at sub-millimeter resolution. 4D-flow MRI provides flow quantification to identify high-risk hemodynamic features.</p>
+    <p>We collaborate closely with radiosurgery teams, providing imaging inputs and validation data for Gamma Knife planning. Post-treatment imaging protocols developed in our lab track obliteration over time and detect early complications.</p>`,
+    tags:['AVM Nidus','7T MRI','Gamma Knife','Radiosurgery','Obliteration','Hemorrhage Risk']
+  },
+  stroke:{
+    title:'Ischemic Stroke & LVO',
+    body:`<p>Large vessel occlusion (LVO) stroke accounts for a disproportionate share of stroke-related disability. Selecting the right patients for mechanical thrombectomy — especially in extended time windows — is an area of intense research.</p>
+    <p>Our group studies CT perfusion and multiphase CTA as tools for identifying salvageable brain tissue and collateral circulation quality. We develop and validate automated software for rapid, reproducible imaging analysis to reduce door-to-groin times.</p>
+    <p>We also investigate post-thrombectomy reperfusion imaging, including malignant edema prediction, hyperperfusion syndrome, and hemorrhagic transformation patterns to guide ICU management after successful recanalization.</p>`,
+    tags:['LVO Stroke','Thrombectomy','CT Perfusion','Penumbra','Collaterals','Recanalization']
+  },
+  cns:{
+    title:'Venous Sinus Pathology',
+    body:`<p>Cerebral venous sinus thrombosis (CVST) and venous hypertension syndromes including idiopathic intracranial hypertension (IIH) represent a spectrum of venous disorders with overlapping pathophysiology.</p>
+    <p>We develop quantitative MR venography and phase-contrast flow measurement protocols for non-invasive assessment of venous sinus patency, pressure gradients, and transverse sinus stenosis. These tools inform decisions about anticoagulation, stenting, and CSF diversion.</p>`,
+    tags:['CVST','IIH','MR Venography','Sinus Stenosis','Venous Stenting','CSF Pressure']
+  },
+  carotid:{
+    title:'Carotid & Intracranial Stenosis',
+    body:`<p>Atherosclerotic disease of the carotid and intracranial arteries remains a leading cause of ischemic stroke. Beyond luminal stenosis, plaque composition and vulnerability determine event risk.</p>
+    <p>High-resolution vessel wall MRI (HRMRI) allows direct visualization of atherosclerotic plaque components — lipid-rich necrotic core, intraplaque hemorrhage, fibrous cap integrity, and active inflammation — with far greater specificity than conventional lumen imaging.</p>
+    <p>Our group develops standardized HRMRI protocols for multi-center studies, and investigates how quantitative plaque features predict TIA and stroke recurrence, guiding more aggressive medical or interventional management.</p>`,
+    tags:['Vessel Wall MRI','Plaque Imaging','Carotid Stenosis','ICAD','Atherosclerosis','Stenting']
+  }
+};
+
+function openModal(id){
+  const d=modalData[id];
+  if(!d) return;
+  document.getElementById('modal-title').textContent=d.title;
+  document.getElementById('modal-body').innerHTML=d.body;
+  document.getElementById('modal-tags').innerHTML=d.tags.map(t=>`<span class="tag">${t}</span>`).join('');
+  document.getElementById('modal').classList.add('active');
+  document.body.style.overflow='hidden';
+}
+function closeModal(e){
+  if(!e||e.target===document.getElementById('modal')||e.type==='click'&&!e.target.closest){
+    document.getElementById('modal').classList.remove('active');
+    document.body.style.overflow='';
+  }
+}
+
+// ─── CONTACT FORM ─────────────────────────────────────
+function handleSubmit(e){
+  e.preventDefault();
+  const btn=e.target.querySelector('.form-submit');
+  btn.textContent='Message Sent ✓';
+  btn.style.background='#2a7a3c';
+  btn.style.color='#fff';
+  setTimeout(()=>{btn.textContent='Send Message';btn.style.background='';btn.style.color='';},3000);
+}
+
+// ─── SCROLL REVEAL ────────────────────────────────────
+const observer=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting) e.target.style.opacity='1',e.target.style.transform='translateY(0)';
+  });
+},{threshold:0.1});
+document.querySelectorAll('.path-card,.stat-card,.team-card,.news-card,.imaging-card,.pub-item').forEach(el=>{
+  el.style.opacity='0';
+  el.style.transform='translateY(22px)';
+  el.style.transition='opacity 0.6s ease, transform 0.6s ease, border-color 0.3s, background 0.3s';
+  observer.observe(el);
+});
+</script>
+</body>
+</html>
